@@ -422,19 +422,19 @@ wheels = [
 
 [[package]]
 name = "cachetools"
-version = "7.3.5"
+version = "7.3.6"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version < '3.11'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/75/54/cb16a0e0818c1de51cd52ebc496310028ffd857fdc9140687f8045c2b660/cachetools-7.3.5.tar.gz", hash = "sha256:9007c4cc5355af447bf43df8154c1ab4ba411db5372711c9294825fc8ddfa35a", size = 53456, upload-time = "2026-11-29T20:04:34.194Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/12/a6bf1b67246d4f4b6350a357be9516b48edbd6d566387b1ae86f0a563a20/cachetools-7.3.6.tar.gz", hash = "sha256:19ffdb620f3bca019c2d504537644053200307889a2da225ce7bc1ab769ab309", size = 54163, upload-time = "2026-12-01T12:37:02.951Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/76/55adde99b844aca8c738d9b92a912cf4f12f82ca7bc98a471a6905108801/cachetools-7.3.5-py3-none-any.whl", hash = "sha256:a004ca6b06dd5580c14e5654bf62cf9ccd150d331d7e9fc049d4f2e5ed4ed1bf", size = 20546, upload-time = "2026-11-29T20:04:32.799Z" },
+    { url = "https://files.pythonhosted.org/packages/36/4b/7d68cdacd9a19501d2adf5d3a1f67e8cc841b807492a85dc56fd3a75d104/cachetools-7.3.6-py3-none-any.whl", hash = "sha256:93d62f8014df81de88139ebf3dff42534e0d448f69369d1817d9f4eca11f0162", size = 20718, upload-time = "2026-12-01T12:37:01.367Z" },
 ]
 
 [[package]]
 name = "cachetools"
-version = "8.0.4"
+version = "8.0.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -442,9 +442,9 @@ resolution-markers = [
     "python_full_version >= '3.12' and python_full_version < '3.14'",
     "python_full_version == '3.11.*'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/23/c0/8b8604ddbcc52916e4ee0753b921376d8f56eb7788ed08c0e204a1beda1a/cachetools-8.0.4.tar.gz", hash = "sha256:ce520d6f857f34d792847328f1a55f567650c34f86be6a99ba720330f14b9abd", size = 54309, upload-time = "2026-11-29T21:22:47.518Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz", hash = "sha256:cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300", size = 55050, upload-time = "2026-12-01T22:56:24.833Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d8/ba/8185433edc823452ffd60e89ebdcb74c7b9279a7c897e4efff5f60dbc7cd/cachetools-8.0.4-py3-none-any.whl", hash = "sha256:848260eb4bd6dd7da26989f087080d8f08a745b1d3a6e1a27f64f0efe11a9a26", size = 19664, upload-time = "2026-11-29T21:22:46.083Z" },
+    { url = "https://files.pythonhosted.org/packages/57/5b/ccd719f903d8b6afef153162b51d90fb39fd3fa839203f717b61b6bf1594/cachetools-8.0.5-py3-none-any.whl", hash = "sha256:bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6", size = 19843, upload-time = "2026-12-01T22:56:23.294Z" },
 ]
 
 [[package]]
@@ -2563,8 +2563,8 @@ name = "mapchete"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
-    { name = "cachetools", version = "7.3.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "cachetools", version = "8.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "cachetools", version = "7.3.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "cachetools", version = "8.0.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "click" },
     { name = "click-plugins" },
     { name = "click-spinner" },
@@ -3941,14 +3941,14 @@ wheels = [
 
 [[package]]
 name = "opentelemetry-api"
-version = "1.45.2"
+version = "1.45.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz", hash = "sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4", size = 73277, upload-time = "2026-10-29T17:29:37.888Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz", hash = "sha256:3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5", size = 73279, upload-time = "2026-12-01T09:38:28.314Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a9/2d/610db864d7513158cebb8f36cc88e67e73bd6c7aa1905ef18d89e1281c81/opentelemetry_api-1.45.2-py3-none-any.whl", hash = "sha256:2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34", size = 60335, upload-time = "2026-10-29T17:29:06.955Z" },
+    { url = "https://files.pythonhosted.org/packages/47/20/9cae605f31522831fdda12161c543b011295177d5179dcf48b3f3d89913c/opentelemetry_api-1.45.3-py3-none-any.whl", hash = "sha256:7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf", size = 60336, upload-time = "2026-12-01T09:38:07.013Z" },
 ]
 
 [[package]]
@@ -5645,7 +5645,7 @@ resolution-markers = [
 ]
 dependencies = [
     { name = "attrs" },
-    { name = "cachetools", version = "7.3.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "cachetools", version = "7.3.6", source = { registry = "https://pypi.org/simple" } },
     { name = "color-operations", version = "0.2.0", source = { registry = "https://pypi.org/simple" } },
     { name = "httpx" },
     { name = "morecantile", version = "6.2.0", source = { registry = "https://pypi.org/simple" } },
@@ -5663,7 +5663,7 @@ wheels = [
 
 [[package]]
 name = "rio-tiler"
-version = "9.4.14"
+version = "9.4.15"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -5673,7 +5673,7 @@ resolution-markers = [
 ]
 dependencies = [
     { name = "attrs" },
-    { name = "cachetools", version = "8.0.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "cachetools", version = "8.0.5", source = { registry = "https://pypi.org/simple" } },
     { name = "color-operations", version = "0.4.0", source = { registry = "https://pypi.org/simple" } },
     { name = "httpx2" },
     { name = "morecantile", version = "7.1.0", source = { registry = "https://pypi.org/simple" } },
@@ -5686,9 +5686,9 @@ dependencies = [
     { name = "rasterio", version = "1.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0e/99/06296d5aac676966d40edda354673f0dccc39b55119dd202de793fb1bf08/rio_tiler-9.4.14.tar.gz", hash = "sha256:008b684a591fed2e79158b0c7280bd0d600dc5c9a4dad248e6a45d3411475815", size = 217043, upload-time = "2026-11-20T13:47:06.565Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/57/04/99ebc16a75394d677a38945233c7ab62ca0a0fda097ba2eea138b415d4ff/rio_tiler-9.4.15.tar.gz", hash = "sha256:ba7a8a3f7060cf70423246a80e3146a70788966564eb5aa64434baf59073619d", size = 217342, upload-time = "2026-12-01T21:10:16.842Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bb/10/09d2432ac68c5e3843e37dc6cbbfbe12a10aa6bbb99f5ce81318fc7c6e3c/rio_tiler-9.4.14-py3-none-any.whl", hash = "sha256:4119922536b68f7307fb764e4f94f1a8909a0d6ce2110d23c9e9b9056467e480", size = 320375, upload-time = "2026-11-20T13:47:05.142Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/4f/302e4fcc58d78996a241af0504a5d4dfebd2492b5332dfb8b42c10a6bfef/rio_tiler-9.4.15-py3-none-any.whl", hash = "sha256:f5a7799894542716cb84413e4dd9bf41bfc200a361ff966d61a0e5a634efe378", size = 320681, upload-time = "2026-12-01T21:10:14.893Z" },
 ]
 
 [[package]]
@@ -6009,7 +6009,7 @@ dependencies = [
     { name = "loguru" },
     { name = "rasterio", version = "1.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "rasterio", version = "1.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "rio-tiler", version = "9.4.14", source = { registry = "https://pypi.org/simple" } },
+    { name = "rio-tiler", version = "9.4.15", source = { registry = "https://pypi.org/simple" } },
     { name = "uvicorn", version = "0.55.0", source = { registry = "https://pypi.org/simple" }, extra = ["standard"] },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/45/f3/151e8c842f66dfaf7f6eb37b8fd4f1eb8c34a723e499a9725bd4035a5ebe/tilebench-0.20.0.tar.gz", hash = "sha256:33108b3a2666f5ab211c4162334c927cc0c0c7990b9c25399e159e3899586cb8", size = 21017, upload-time = "2026-11-18T15:44:34.625Z" }
