@@ -5663,7 +5663,7 @@ wheels = [
 
 [[package]]
 name = "rio-tiler"
-version = "9.4.16"
+version = "9.5.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -5686,9 +5686,9 @@ dependencies = [
     { name = "rasterio", version = "1.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/75/39/10c5be66256783e101fe7e7eca9ab7f3fc59493785a8c461714b6cffba4d/rio_tiler-9.4.16.tar.gz", hash = "sha256:7b4602bdc6a8e473d43cb5d5062db39f0c866364f9dbe4a4e0ce5500753676b8", size = 217672, upload-time = "2026-12-03T14:12:17.07Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8b/66/20f2f201c492020aafc33c087ea69eb262aadf98225537bfc945e2b26866/rio_tiler-9.5.0.tar.gz", hash = "sha256:a82f094a5955a952155c2ffdb5d9da2c3e7210f193c7f211bac8dea53bfc6151", size = 219323, upload-time = "2026-12-04T08:51:17.715Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/c3/80a4cc888c1f6bcd10b23052521d2fdb24bf5434e5a97c03028ea94c3ead/rio_tiler-9.4.16-py3-none-any.whl", hash = "sha256:614a43af0ec4782e826cfef7270b0a4fd576feac9e659d25244fbdc428e27677", size = 320984, upload-time = "2026-12-03T14:12:15.414Z" },
+    { url = "https://files.pythonhosted.org/packages/89/ad/5b37a3d1d18a8d35d9fc151aa9df9805d78c52e859d38181ef028408f0ea/rio_tiler-9.5.0-py3-none-any.whl", hash = "sha256:a786cda3e735c75287387fbabc9245945a91f6bf9c9cf7d668fc0e43532e4217", size = 322529, upload-time = "2026-12-04T08:51:16.161Z" },
 ]
 
 [[package]]
@@ -6009,7 +6009,7 @@ dependencies = [
     { name = "loguru" },
     { name = "rasterio", version = "1.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "rasterio", version = "1.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "rio-tiler", version = "9.4.16", source = { registry = "https://pypi.org/simple" } },
+    { name = "rio-tiler", version = "9.5.0", source = { registry = "https://pypi.org/simple" } },
     { name = "uvicorn", version = "0.55.0", source = { registry = "https://pypi.org/simple" }, extra = ["standard"] },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/45/f3/151e8c842f66dfaf7f6eb37b8fd4f1eb8c34a723e499a9725bd4035a5ebe/tilebench-0.20.0.tar.gz", hash = "sha256:33108b3a2666f5ab211c4162334c927cc0c0c7990b9c25399e159e3899586cb8", size = 21017, upload-time = "2026-11-18T15:44:34.625Z" }
