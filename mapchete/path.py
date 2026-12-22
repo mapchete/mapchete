@@ -113,7 +113,7 @@ class MPath(os.PathLike):
                 f"MPath has to be initialized with either a string or another MPath instance, not {path}"
             )
         if path_str.startswith("/vsicurl/"):
-            self._path_str = path_str.lstrip("/vsicurl/")
+            self._path_str = path_str.removeprefix("/vsicurl/")
             if not self._path_str.startswith(
                 ("http://", "https://")
             ):  # pragma: no cover
@@ -131,9 +131,10 @@ class MPath(os.PathLike):
             self.storage_options, **self._kwargs.get("storage_options") or {}
         )
         self.gdal_options = dict(
-            gdal_options or {}, **self._kwargs.get("gdal_options") or {}
+            self._kwargs.get("gdal_options") or {}, **(gdal_options or {})
         )
-        self._kwargs.update(gdal_options=gdal_options)
+        if self.gdal_options:
+            self._kwargs.update(gdal_options=dict(self.gdal_options))
         self._fs = fs
         self._info = info_dict
 

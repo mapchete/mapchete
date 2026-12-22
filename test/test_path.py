@@ -31,6 +31,49 @@ def test_parse_error():
         MPath(None)  # type: ignore
 
 
+@pytest.mark.parametrize(
+    "path_str",
+    [
+        "/vsicurl/curl/https://foo/bar.json",
+        "/vsicurl/url/https://foo/bar.json",
+        "/vsicurl/vsicurl/https://foo/bar.json",
+        "/vsicurl//https://foo/bar.json",
+        "/vsicurl/s3://foo/bar.json",
+    ],
+)
+def test_parse_invalid_vsicurl(path_str):
+    with pytest.raises(ValueError):
+        MPath(path_str)
+
+
+def test_mpath_gdal_options_inheritance_and_override():
+    base = MPath("s3://foo/bar.tif", gdal_options={"A": 1, "B": 2})
+    assert base.gdal_options == {"A": 1, "B": 2}
+
+    # Explicit gdal_options must override inherited values without mutating base.
+    overridden = MPath(base, gdal_options={"A": 99, "C": 3})
+    assert overridden.gdal_options == {"A": 99, "B": 2, "C": 3}
+    assert base.gdal_options == {"A": 1, "B": 2}
+    assert MPath(base, gdal_options={}).gdal_options == {"A": 1, "B": 2}
+
+    # Re-wrapping an MPath without gdal_options must preserve them across chains.
+    wrapped = MPath(base)
+    chained = MPath(wrapped)
+    assert wrapped.gdal_options == {"A": 1, "B": 2}
+    assert chained.gdal_options == {"A": 1, "B": 2}
+    assert wrapped.new("s3://foo/other.tif").gdal_options == {"A": 1, "B": 2}
+    assert (wrapped / "child.tif").gdal_options == {"A": 1, "B": 2}
+
+    # from_dict and post-init mutation isolation.
+    from_dict_path = MPath.from_dict(
+        {"path": "s3://foo/bar.tif", "gdal_options": {"A": 1, "B": 2}}
+    )
+    assert MPath(MPath(from_dict_path)).gdal_options == {"A": 1, "B": 2}
+    base.gdal_options["MUTATED"] = True
+    assert "MUTATED" not in MPath(base).gdal_options
+    assert "MUTATED" not in wrapped.gdal_options
+
+
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "path",
