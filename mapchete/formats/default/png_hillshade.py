@@ -90,12 +90,12 @@ class OutputDataReader(base.TileDirectoryOutputReader):
             nodata=output_params.get("nodata", PNG_DEFAULT_PROFILE["nodata"]),
             dtype=PNG_DEFAULT_PROFILE["dtype"],
         )
-        self._profile = dict(PNG_DEFAULT_PROFILE)
-        try:
-            self.old_band_num = output_params["old_band_num"]
+        # Hillshade inputs use nodata=255 (bright/transparent), while the encoded
+        # PNG stores inverted alpha where 0 is transparent and 255 is opaque shadow.
+        self._profile = dict(PNG_DEFAULT_PROFILE, nodata=0)
+        self.old_band_num = bool(output_params.get("old_band_num", False))
+        if self.old_band_num:
             self._profile.update(count=4)
-        except KeyError:
-            self.old_band_num = False
         self.output_params.update(dtype=self._profile["dtype"])
 
     def read(
@@ -114,11 +114,22 @@ class OutputDataReader(base.TileDirectoryOutputReader):
         process output : ``BufferedTile`` with appended data
         """
         try:
-            return ma.masked_values(
-                read_raster_no_crs(
-                    self.get_path(output_tile), indexes=(4 if self.old_band_num else 2)
+            # PNG_hillshade stores inverted hillshade (255 - h) in the alpha band;
+            # read raw values so opaque shadow (alpha == 255 -> h == 0) is not
+            # masked by PNG_DEFAULT_PROFILE's nodata=255.
+            alpha = np.asarray(
+                ma.getdata(
+                    read_raster_no_crs(
+                        self.get_path(output_tile),
+                        indexes=(4 if self.old_band_num else 2),
+                    )
                 ),
-                0,
+                dtype="uint8",
+            )
+            return ma.masked_array(
+                data=(255 - alpha).astype("uint8"),
+                mask=(alpha == 0),
+                fill_value=PNG_DEFAULT_PROFILE["nodata"],
             )
         except FileNotFoundError:
             if raise_if_empty:  # pragma: no cover
@@ -183,7 +194,7 @@ class OutputDataReader(base.TileDirectoryOutputReader):
         return (
             memory_file(self._prepare_array(data), self.profile()),
             "image/png",
-        )  # pragma: no cover
+        )
 
     def empty(self, process_tile: BufferedTile) -> ma.MaskedArray:
         """
@@ -200,16 +211,34 @@ class OutputDataReader(base.TileDirectoryOutputReader):
             empty array with correct data type for raster data or empty list
             for vector data
         """
-        return ma.masked_values(np.zeros(process_tile.shape), 0)
+        return ma.masked_array(
+            data=np.full(
+                process_tile.shape,
+                PNG_DEFAULT_PROFILE["nodata"],
+                dtype=self._profile["dtype"],
+            ),
+            mask=np.ones(process_tile.shape, dtype=bool),
+            fill_value=PNG_DEFAULT_PROFILE["nodata"],
+        )
 
     def _prepare_array(self, data: WritableRasterData) -> ma.MaskedArray:
-        data = prepare_array(-(data - 255), dtype="uint8", masked=False, nodata=0)[0]
-        zeros = np.zeros(data.shape)
+        hillshade = prepare_array(
+            data,
+            dtype="uint8",
+            masked=True,
+            nodata=self.output_params["nodata"],
+        )[0]
+        alpha = ma.filled(255 - hillshade, 0).astype("uint8", copy=False)
+        zeros = np.zeros(alpha.shape, dtype="uint8")
         if self.old_band_num:
-            data = np.stack([zeros, zeros, zeros, data])
+            stacked = np.stack([zeros, zeros, zeros, alpha])
         else:
-            data = np.stack([zeros, data])
-        return prepare_array(data, dtype="uint8", masked=True, nodata=255)
+            stacked = np.stack([zeros, alpha])
+        return ma.masked_array(
+            data=stacked,
+            mask=np.broadcast_to(alpha == 0, stacked.shape).copy(),
+            fill_value=0,
+        )
 
 
 class OutputDataWriter(base.OutputDataWriter, OutputDataReader):
@@ -226,7 +255,7 @@ class OutputDataWriter(base.OutputDataWriter, OutputDataReader):
         """
         data = self._prepare_array(data)
 
-        if data.mask.all():  # pragma: no cover
+        if data.mask.all():
             logger.debug("data empty, nothing to write")
         else:
             # Convert from process_tile to output_tiles and write
