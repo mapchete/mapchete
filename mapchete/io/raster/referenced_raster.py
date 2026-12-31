@@ -155,17 +155,22 @@ class ReferencedRaster(GridProtocol):
     ) -> MPath:
         """Write raster to output."""
         grid = Grid.from_obj(grid) if grid else None
-        with rasterio_open(path, "w", **dict(self.meta, **kwargs)) as dst:
-            src_array = self.read(indexes=indexes, grid=grid, resampling=resampling)
-            if src_array.ndim == 2:
-                index = 1
-            elif src_array.ndim == 3:
-                index = None
-            else:  # pragma: no cover
-                raise TypeError(
-                    "dumping to file is only possible with 2 or 3-dimensional arrays"
-                )
-            dst.write(src_array, index)
+        src_array = self.read(indexes=indexes, grid=grid, resampling=resampling)
+        if src_array.ndim not in (2, 3):  # pragma: no cover
+            raise TypeError(
+                "dumping to file is only possible with 2 or 3-dimensional arrays"
+            )
+        profile = self.meta
+        profile["count"] = 1 if src_array.ndim == 2 else src_array.shape[0]
+        if grid is not None:
+            profile.update(
+                width=grid.width,
+                height=grid.height,
+                transform=grid.transform,
+                crs=grid.crs,
+            )
+        with rasterio_open(path, "w", **dict(profile, **kwargs)) as dst:
+            dst.write(src_array, 1 if src_array.ndim == 2 else None)
         return path
 
     @staticmethod
