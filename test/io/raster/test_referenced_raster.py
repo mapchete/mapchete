@@ -3,6 +3,7 @@ import numpy.ma as ma
 import pytest
 from pytest_lazy_fixtures import lf as lazy_fixture
 
+from mapchete.grid import Grid
 from mapchete.io.raster.open import rasterio_open
 from mapchete.io.raster.referenced_raster import ReferencedRaster, ReferencedRasterInput
 from mapchete.tile import BufferedTilePyramid
@@ -88,6 +89,25 @@ def test_referencedraster_to_file(s2_band, mp_tmpdir, dims):
     rr.to_file(out_file)
     with rasterio_open(out_file) as src:
         assert src.read(masked=True).any()
+
+
+@pytest.mark.parametrize("indexes", [None, 2, [3, 1]])
+def test_referencedraster_to_file_output_profile(mp_tmpdir, indexes):
+    source = Grid.from_bounds((0, 0, 4, 4), (4, 4), "EPSG:4326")
+    target = Grid.from_bounds((1, 1, 4, 3), (2, 3), source.crs)
+    data = np.arange(1, 49, dtype="uint8").reshape(3, 4, 4)
+    rr = ReferencedRaster(data, source.transform, source.crs)
+    out_file = mp_tmpdir / "subset.tif"
+    rr.to_file(out_file, indexes=indexes, grid=target, driver="GTiff")
+
+    with rasterio_open(out_file) as src:
+        assert src.shape == target.shape
+        assert src.transform == target.transform
+        assert src.crs == target.crs
+        expected = data[:, 1:3, 1:4]
+        if indexes is not None:
+            expected = expected[np.atleast_1d(indexes) - 1]
+        np.testing.assert_array_equal(src.read(), expected)
 
 
 def test_referencedrasterinput(s2_band):
