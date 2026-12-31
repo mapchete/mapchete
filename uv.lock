@@ -310,14 +310,36 @@ wheels = [
 name = "anyio"
 version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11'",
+]
 dependencies = [
-    { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
+    { name = "exceptiongroup" },
     { name = "idna" },
-    { name = "typing-extensions", marker = "python_full_version < '3.15'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl", hash = "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026", size = 134521, upload-time = "2026-11-01T11:20:05.59Z" },
+]
+
+[[package]]
+name = "anyio"
+version = "4.17.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.15'",
+    "python_full_version == '3.14.*'",
+    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.11.*'",
+]
+dependencies = [
+    { name = "idna" },
+    { name = "typing-extensions", marker = "python_full_version < '3.15'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz", hash = "sha256:2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87", size = 319901, upload-time = "2026-12-29T22:16:42.035Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl", hash = "sha256:211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765", size = 134670, upload-time = "2026-12-29T22:16:40.7Z" },
 ]
 
 [[package]]
@@ -1423,7 +1445,7 @@ dependencies = [
     { name = "coverage", version = "7.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "requests" },
     { name = "typer", version = "0.29.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "typer", version = "0.30.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "typer", version = "0.35.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/97/16/aa263cb5450de470234f5176ce42664c5e0535aab1a2094b739447065797/coveralls-4.1.0.tar.gz", hash = "sha256:dab364025ba80cbb95ce56c6fc62cd9172d7fd637060ea235dde99d9b46a4494", size = 12736, upload-time = "2026-02-28T15:16:47.591Z" }
 wheels = [
@@ -1515,7 +1537,7 @@ resolution-markers = [
 ]
 dependencies = [
     { name = "annotated-doc", version = "0.0.6", source = { registry = "https://pypi.org/simple" } },
-    { name = "anyio" },
+    { name = "anyio", version = "4.16.0", source = { registry = "https://pypi.org/simple" } },
     { name = "opentelemetry-api" },
     { name = "pydantic" },
     { name = "starlette", version = "1.7.0", source = { registry = "https://pypi.org/simple" } },
@@ -1529,7 +1551,7 @@ wheels = [
 
 [[package]]
 name = "fastapi"
-version = "0.170.1"
+version = "0.170.8"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -1539,16 +1561,16 @@ resolution-markers = [
 ]
 dependencies = [
     { name = "annotated-doc", version = "0.0.7", source = { registry = "https://pypi.org/simple" } },
-    { name = "anyio" },
+    { name = "anyio", version = "4.17.0", source = { registry = "https://pypi.org/simple" } },
     { name = "opentelemetry-api" },
     { name = "pydantic" },
     { name = "starlette", version = "1.11.2", source = { registry = "https://pypi.org/simple" } },
     { name = "typing-extensions" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/35/89/33e23bac180967ee06c8e160149ca753f8850057a3b1a3b49f5bd7962ffc/fastapi-0.170.1.tar.gz", hash = "sha256:b193cbcdd04fb9ceaab462039042ac651277c4bd9d03f9ad60b909f9c56607c9", size = 582134, upload-time = "2026-12-28T18:23:03.978Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/87/01/d06ed80b4faf9952d904eb62c8624bc2dfa0e26fbaa102794e5935afeb65/fastapi-0.170.8.tar.gz", hash = "sha256:f73dcb3d193a2ad9bdeb811e12498bf874ca686e38443d6c674a69f423abd677", size = 585213, upload-time = "2026-12-30T18:54:23.983Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c0/ae/d3f3187ab0729655d8a0bff579a3f7fd390689c8e1107b5d685f8e030b15/fastapi-0.170.1-py3-none-any.whl", hash = "sha256:25253ed7e676f31d5d5b3992e106407feae8b679667a54630b7fee7c476b80d0", size = 170460, upload-time = "2026-12-28T18:23:02.631Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/ab/6e6a35ffe23776482ca377e2efa54540ba48803d3d2597b5cb063ca744b1/fastapi-0.170.8-py3-none-any.whl", hash = "sha256:f0e181b83c1b1f6e340d74e1506ff6c344495273b5bf910f6f73af6a9961f8ce", size = 171123, upload-time = "2026-12-30T18:54:22.358Z" },
 ]
 
 [[package]]
@@ -2113,7 +2135,7 @@ name = "httpx"
 version = "0.29.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio" },
+    { name = "anyio", version = "4.16.0", source = { registry = "https://pypi.org/simple" } },
     { name = "certifi" },
     { name = "httpcore" },
     { name = "idna" },
@@ -2128,7 +2150,7 @@ name = "httpx2"
 version = "2.18.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio", marker = "sys_platform != 'emscripten'" },
+    { name = "anyio", version = "4.17.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'emscripten'" },
     { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
     { name = "httpx2-jsfetch", marker = "python_full_version >= '3.12' and sys_platform == 'emscripten'" },
     { name = "idna" },
@@ -3031,71 +3053,71 @@ wheels = [
 
 [[package]]
 name = "memray"
-version = "1.21.0"
+version = "1.21.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jinja2" },
     { name = "rich" },
     { name = "textual" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3a/06/f176068d51dd3eafc557f64d87444e6c015d3327257fa62aa806d9c221d3/memray-1.21.0.tar.gz", hash = "sha256:cd8f6bb76f35b40242e64f69353880d3b6da772f82f715ef218c706534af46da", size = 2423390, upload-time = "2026-11-26T18:15:59.115Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6e/e2/2536dba911c85a3c7aacf152f4a88c432517f9df9fd4cf50ac85b392b37a/memray-1.21.1.tar.gz", hash = "sha256:33dc678db4a9b56c36c8b772336bf18f32ac4e7a72fe04b5baec289e25261fc4", size = 2425836, upload-time = "2026-12-29T17:30:08.459Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/71/79/7fdd5704c940db1916fbcbcb0c7a28c5c6dca726b4ecf9bfb71fc63e6bcc/memray-1.21.0-cp310-cp310-macosx_10_14_x86_64.whl", hash = "sha256:48203d53d4fa807a4e0c9da52e27d74d6d36d144eee8489f482aebb3872e8c5a", size = 2255904, upload-time = "2026-11-26T18:13:48.643Z" },
-    { url = "https://files.pythonhosted.org/packages/97/b3/6d05e42b323ba625b39463ef646f8777ee12bf9584480f3ac2b48866c1c4/memray-1.21.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:36c9faad148b38b83735fd8eb237a111130e91d56e2e344a4f0b7fd6d02db623", size = 2215078, upload-time = "2026-11-26T18:13:50.899Z" },
-    { url = "https://files.pythonhosted.org/packages/52/11/e07383a8935944e7cdf9c63ad3fcd31b32adb821954781a43a84ceb101d8/memray-1.21.0-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:534cbfc1c9a9bb5828355f8977a6d0f4794b203b05c4540a76e7a8fbe0635594", size = 11072415, upload-time = "2026-11-26T18:13:52.436Z" },
-    { url = "https://files.pythonhosted.org/packages/b8/3d/42cbc9d274372c32021a5b315dd4585be23e85e8cf388ac8be5b34438a3b/memray-1.21.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:31475a0acfe873bdb5fd3a8222e2ffa4051a1be6f22fa2e686a20411f3a48f8b", size = 11001431, upload-time = "2026-11-26T18:13:54.572Z" },
-    { url = "https://files.pythonhosted.org/packages/d4/43/6911f00e941b56c9be6ce719d06903c704fb3a8988d69e835cba0f94a441/memray-1.21.0-cp310-cp310-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0b8c4d0936686c51e70366af3495c7b4c26f4fc5fdbfbb6b2347978f2226e163", size = 11385601, upload-time = "2026-11-26T18:13:56.72Z" },
-    { url = "https://files.pythonhosted.org/packages/6a/e2/6063d047251bc94610827e14d8e7cd823ef31332fd2bd1d5e66615a80c70/memray-1.21.0-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:844dc44c1561d45d65cac1d9f2fb2ff7a5c7a4073b17b4e8701468a7da9dc047", size = 11197380, upload-time = "2026-11-26T18:13:59.089Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/dd/dd5fbcdcdfc6206b6dc880f40e036ba097df1249662d51d8fabb5cc524d7/memray-1.21.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:e91c6480852caf9e04d7a142a4bc0f74c8c5dc967c4053e63760b0d814c1f22c", size = 12359890, upload-time = "2026-11-26T18:14:01.205Z" },
-    { url = "https://files.pythonhosted.org/packages/88/55/1cbc31e5d27f2b49f141a5a9664efdb68f5697cc190601f9a76b344b3729/memray-1.21.0-cp311-cp311-macosx_10_14_x86_64.whl", hash = "sha256:54d964f71a448c990b2621c7e602ed0b97b1b6dcd65d14853e4854c52ef14e71", size = 2254227, upload-time = "2026-11-26T18:14:03.745Z" },
-    { url = "https://files.pythonhosted.org/packages/1d/22/72a6d38982912806a5e51998cb6b90725d693fcdc08237f2c65ad95bc90d/memray-1.21.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:62039c4ed62448de10416b832004a149c15643c73e3e47cd84422ac301d33b83", size = 2213078, upload-time = "2026-11-26T18:14:05.134Z" },
-    { url = "https://files.pythonhosted.org/packages/9f/9b/e491daa6cf89f8a34d1e647e3809de0311fbde65081e79b91dba123b7ebc/memray-1.21.0-cp311-cp311-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:82bf89927a60736ace722e8e5973a398020cd92dbb6a74cc6533762a6ec49c0b", size = 11120326, upload-time = "2026-11-26T18:14:06.734Z" },
-    { url = "https://files.pythonhosted.org/packages/d9/68/90960f4c24b1d6cab16aa0e06464c64e5f124ca058ff6cb2d7b563b7bff5/memray-1.21.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f68ea379c87fb120e4dddb1b4beb28e631450c07d6225218adf93e0eb673c1a4", size = 11056929, upload-time = "2026-11-26T18:14:08.804Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/b8/55f5450b6f29866dce9b84b68ee9982a2f14928e237542e3998bc3acbf22/memray-1.21.0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6c4bc473c27459626c88cbb9b76636438942f39ca047954726aeb1a666685980", size = 11432949, upload-time = "2026-11-26T18:14:10.734Z" },
-    { url = "https://files.pythonhosted.org/packages/88/fd/ac565ec1d62f99ed4a54e51c36a3a8e0767fe9fd96c94f62591b1bdf0b61/memray-1.21.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:180801a15a66fff66e380155e78cea6b9976dfe7c9733279612fee7a83b2f818", size = 11257945, upload-time = "2026-11-26T18:14:13.136Z" },
-    { url = "https://files.pythonhosted.org/packages/5d/c5/fab67236836fb0d9b8d1ac36eefcd5539236eeaf1509b833cc72663a9b60/memray-1.21.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:8a856d307cbee8ed7a7de8ad3e9627232ec3409901f406faae2aa69bb3452212", size = 12410201, upload-time = "2026-11-26T18:14:15.022Z" },
-    { url = "https://files.pythonhosted.org/packages/39/43/69f4fbb765e20051bb5286507ff487d2657a69b56162153c534fdb951711/memray-1.21.0-cp312-cp312-macosx_10_14_x86_64.whl", hash = "sha256:5120dcc4fb63361d83b3c2f7ac02c2ae2ccc7a0281c18570123958f4eff48379", size = 2254621, upload-time = "2026-11-26T18:14:16.883Z" },
-    { url = "https://files.pythonhosted.org/packages/be/6b/dd3f3bbc36bcd3b1c028e05d3bffbb93cce806952f4c88da2e462b2aebe9/memray-1.21.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:e1b2e81c5fa92c17effa55a1a85e47498ec9ec44c4eb9ae85090770c74bacb00", size = 2212247, upload-time = "2026-11-26T18:14:18.628Z" },
-    { url = "https://files.pythonhosted.org/packages/4e/61/64c00ed76e8d21ee92d59fda8ce499896c3baf636589eaae62699295049a/memray-1.21.0-cp312-cp312-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:51b85d8fb317cf5727c3e071181326474dc4b20c74eeac3bd2098747c64d7703", size = 11282524, upload-time = "2026-11-26T18:14:20.08Z" },
-    { url = "https://files.pythonhosted.org/packages/57/67/dd5f064ae1673368f43e24352a99d395d14e8a37abdf4951cb8108b32172/memray-1.21.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c5361ac9f087faf3fd7606c45da8d4570345fc25926b674e0b5055c2348f1130", size = 11242784, upload-time = "2026-11-26T18:14:22.068Z" },
-    { url = "https://files.pythonhosted.org/packages/90/aa/8da73bfaf2e20d96f1742eb8033cdbe6771a639605dbb6b1d51a6f721c4e/memray-1.21.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:15ddc76c17d71c4fd251fd72da45308c736f9ae3cefbc1130199b533bf028da6", size = 11603331, upload-time = "2026-11-26T18:14:24.24Z" },
-    { url = "https://files.pythonhosted.org/packages/fa/c1/0ed904583bd29c9ba4c40af635db885b4430e2cab43d6678870a6ba9d264/memray-1.21.0-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6a0db87eabd7931c74babcfdaa8264aafd43a7796faad12db547d0969c4ce261", size = 11431468, upload-time = "2026-11-26T18:14:26.335Z" },
-    { url = "https://files.pythonhosted.org/packages/a2/b5/c5fbf4ef4e4ce911e226d9a084a0671124e9b85dc135e35eaedd49dcc649/memray-1.21.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:1160b49fcef719778a19562bdbd25a8b63a9593cdbaddd81ce0fa2b047d04bd8", size = 12581776, upload-time = "2026-11-26T18:14:28.626Z" },
-    { url = "https://files.pythonhosted.org/packages/d7/51/e73f93805472b6755d887167ea45ecac89ae29a126fb25dea3e011ba320e/memray-1.21.0-cp313-cp313-macosx_10_14_x86_64.whl", hash = "sha256:3d4ec184258ddafb763de5929836bedf397371d1ad6a49fa122d357ff2e25231", size = 2255497, upload-time = "2026-11-26T18:14:30.695Z" },
-    { url = "https://files.pythonhosted.org/packages/a8/1f/3a5290c9b20012700b104802ff181fe8bbd667c87087eb030736e735fb8a/memray-1.21.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:e0c11f850f4179128531611cdcebf36064aaf21e207c5045bf019b238e5b1658", size = 2211768, upload-time = "2026-11-26T18:14:32.3Z" },
-    { url = "https://files.pythonhosted.org/packages/51/28/34418725aea4145444ae476ef4596804b6902cc821531f1fb06ee2d46ae9/memray-1.21.0-cp313-cp313-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:7aa6464e589e6a33d0b3248a925c9977f0f31970bb1e1a8aa87e1d7af2fa2d6b", size = 11283586, upload-time = "2026-11-26T18:14:33.887Z" },
-    { url = "https://files.pythonhosted.org/packages/cd/a3/3c79feeb2d0109b2c0c3b6fcc4119e91ad22691b40038fe4467ec3195cc3/memray-1.21.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:31fbc2b419cfcbbaabb21ee859f6aea721bcfc0627c045039bb10387bf43ff6f", size = 11248706, upload-time = "2026-11-26T18:14:35.985Z" },
-    { url = "https://files.pythonhosted.org/packages/7e/86/90164859f2d1062f125728545d251b814f045493d789e8bf1b4e65ffe6be/memray-1.21.0-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f8842f7b5f26a160af91b5656c9b914f53705db15d5f43843dd57acd8bd69c6a", size = 11605801, upload-time = "2026-11-26T18:14:38.322Z" },
-    { url = "https://files.pythonhosted.org/packages/49/d5/ac0178e9d1b30579cfbecd2a6e5181264ac4974815e314e033303b887953/memray-1.21.0-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9e6f01eef68bec6a5303a16885e2b0cff5efd9d9d71432da9510e861221f2bcb", size = 11440467, upload-time = "2026-11-26T18:14:40.352Z" },
-    { url = "https://files.pythonhosted.org/packages/c4/d2/8d2a2128f28dd2f223f9326d37508019e6b3520f8d0662d144f1509d18a3/memray-1.21.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:09b5979e7ce79a65aba6afb159fe7ede6ee89fee97c966b9f87b95d7af372106", size = 12588286, upload-time = "2026-11-26T18:14:42.335Z" },
-    { url = "https://files.pythonhosted.org/packages/68/b5/3a8905d520d6b991c6ad0b8d454ed969a9be0ba0c9e166d3d2ea622fac34/memray-1.21.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:a10da0f8c7f1c87869b5b0967571c4737e84bd1bc837ca649465a8034b6d3400", size = 2257189, upload-time = "2026-11-26T18:14:44.318Z" },
-    { url = "https://files.pythonhosted.org/packages/4e/db/8d759cda9fafb848133263f5b720cb50c88f314eb2d57a42cee2d9cb4c93/memray-1.21.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:5057da976c80582a96e15881b73d7cdce1be641c1401186aa8d184d320b5ce1d", size = 2215325, upload-time = "2026-11-26T18:14:45.666Z" },
-    { url = "https://files.pythonhosted.org/packages/26/c4/e345276e221f27dc96e4bf03111ac985d232ab67ab486a154ade2731f14d/memray-1.21.0-cp314-cp314-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:a6fe2737707bd2b9617ab4cc947f25fc9413046dbe3a1f3f89c076b64702cdbb", size = 11278370, upload-time = "2026-11-26T18:14:47.121Z" },
-    { url = "https://files.pythonhosted.org/packages/3b/20/afa779336abc5b9442e09f6be88dee1eddf9214f8f8ae90f426d61d5907f/memray-1.21.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:61cbe1ac8ea8278b2ccdd24534318f54232580ec6d2ccb85d9155075538bb671", size = 11226951, upload-time = "2026-11-26T18:14:49.129Z" },
-    { url = "https://files.pythonhosted.org/packages/b8/b7/328bff6900ec109972614ba2b9a1642581dee836f59c1440641284529773/memray-1.21.0-cp314-cp314-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:cc8a097895c856a26188e214a13425a48948de6cc34e7a5b24f32c1b18acd254", size = 11604007, upload-time = "2026-11-26T18:14:51.464Z" },
-    { url = "https://files.pythonhosted.org/packages/1f/59/f63db5574427c2c016d805e59dbdfd69f7b85b30cc4dde47f7a62d60256b/memray-1.21.0-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cf847a720e1b306b4b3e91d6f933a31280913dd33e501860be90ca8788a53bcc", size = 11412542, upload-time = "2026-11-26T18:14:53.654Z" },
-    { url = "https://files.pythonhosted.org/packages/b6/39/7d00c5a2231d0be3197b5a5f3c3f4cf493fd76e2bdeedabe0c7a4db509af/memray-1.21.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:c1d40bc44699e83d45df8436266a79a427a3eed563b279abb8070797acb0f2e1", size = 12579600, upload-time = "2026-11-26T18:14:56.089Z" },
-    { url = "https://files.pythonhosted.org/packages/04/ac/8229c1993165a5847457b2c2fc4c2eca4999754b3c62c1150311c3b4044e/memray-1.21.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:d8e2543104af45c03652dd70e398179d6cf31d723795ed2d8a4b7c000e24b055", size = 2265358, upload-time = "2026-11-26T18:14:58.194Z" },
-    { url = "https://files.pythonhosted.org/packages/76/56/de421099263163e95894e1e0700984ba4e846b9f1dd8843da673cfe831d5/memray-1.21.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:f658d5800198cb3272b669c9ee71ca9c12904bd16fbd04ece2f84499becb8f90", size = 2225523, upload-time = "2026-11-26T18:14:59.531Z" },
-    { url = "https://files.pythonhosted.org/packages/ae/ca/f20b223426bb61d4585decc631dfa1da0557a9ade80dfbd53fe33b968eb8/memray-1.21.0-cp314-cp314t-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:48729579931129f5abeecbcb60aef244f146e83f2965f3875d26b01cc245eca4", size = 11271666, upload-time = "2026-11-26T18:15:01.568Z" },
-    { url = "https://files.pythonhosted.org/packages/54/76/9a223cc0801e593e2a18c9d1076a2b17c7a477d28285ee16ffe4b6ce0af6/memray-1.21.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c0ad73c641b852b8d250f520ce77fa058922ff4ea33b2d7580a6017704ed0194", size = 11200758, upload-time = "2026-11-26T18:15:03.73Z" },
-    { url = "https://files.pythonhosted.org/packages/23/1d/526d46e6f6bad06d196b36bfc9d482c06acc70450a61c9ee9b6d4c2cd2ee/memray-1.21.0-cp314-cp314t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:80a09e232a6c2833cde3317d91b8afa598e712f798fec4373ee8686467068962", size = 11657658, upload-time = "2026-11-26T18:15:06.167Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/d6/4f494c86de1cb6f323843f21c3e42b0096bf36d3f91db4ed9a812c44cfaa/memray-1.21.0-cp314-cp314t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e5975899936d1d81b79e264d215f2ba3dc7dc42afb35d13fce6fd4dfb80592cb", size = 11429181, upload-time = "2026-11-26T18:15:08.731Z" },
-    { url = "https://files.pythonhosted.org/packages/f3/4f/b8fa9e12e8d47847a58c97bbdc5ef28ddba833d85df6c9185982e3fa5088/memray-1.21.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:6bd88a2971ffa7f529a0eb120d8e58b48485b489317597b60f824f8d2d045a13", size = 12549905, upload-time = "2026-11-26T18:15:11.039Z" },
-    { url = "https://files.pythonhosted.org/packages/72/50/4b4479d4b36590695f65dbe42f8967fa8ece654c033b0835f615d6617565/memray-1.21.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:aa8203b4969d55281c490f97f1ba4c0b035b10f763ca65ab50d847f4c6400c1e", size = 2256611, upload-time = "2026-11-26T18:15:13.358Z" },
-    { url = "https://files.pythonhosted.org/packages/5d/a6/2ee7f5af3ec0ce9aa39a2628781ac1fb1a992816c72a7d5b5c4241e03559/memray-1.21.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:2cc4ce1f8fd7ba0911f13eebe5f1123671d88de1a68061e95905670ae8362344", size = 2214535, upload-time = "2026-11-26T18:15:15.397Z" },
-    { url = "https://files.pythonhosted.org/packages/4a/3f/9b624c13dcdb137d1f647fa725a7fca2d6b6a76fc583c0ae04917a8a63a8/memray-1.21.0-cp315-cp315-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:2b6c884503433ae4532108753631bfce02b14c6596f2d11c786373662f587682", size = 11276872, upload-time = "2026-11-26T18:15:16.851Z" },
-    { url = "https://files.pythonhosted.org/packages/6f/48/e57f967f32f5e8a799636f2ab4fbfe67b06faa9b6b4e50f59c5a48b3970d/memray-1.21.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:5384942e7e106d1b9ed6c4a7ac866015d90e4028e50de8d19df571a8270c2cc5", size = 11228303, upload-time = "2026-11-26T18:15:18.817Z" },
-    { url = "https://files.pythonhosted.org/packages/69/56/030aba02f49ce81661d6f08a109388357f6576e3e933a0a86ea4ee261f63/memray-1.21.0-cp315-cp315-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:656858b10104432a33cb6f7185e748a34ba16be28f0292ba2723ddb92ca90c32", size = 11623456, upload-time = "2026-11-26T18:15:21.023Z" },
-    { url = "https://files.pythonhosted.org/packages/10/78/53de519ae08f8af0af1ab151cc00594e473896dca29040f8f753ccbe99e1/memray-1.21.0-cp315-cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4d4637d179f7bd7d7718addd032da3629ba7fc10c094c24be29772c339358180", size = 11449296, upload-time = "2026-11-26T18:15:22.997Z" },
-    { url = "https://files.pythonhosted.org/packages/47/ac/947b07de1f8255a6890f4c5df6782150c9d74c02f3d97a17a728ec2f4b36/memray-1.21.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:ee56adf91aeb99b9b5a528db8710f42a4ca8eec2db576a58ee44b1723ac4c95e", size = 12604206, upload-time = "2026-11-26T18:15:25.631Z" },
-    { url = "https://files.pythonhosted.org/packages/ba/de/588d970eddc8efbfaa1b14ce9e040a2c37775c96e63566ab82b27c933fad/memray-1.21.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:1a0c9a8a79b04680e31af3f2c1887a342c5497fa80a19e5a906fdc4646197a93", size = 2264475, upload-time = "2026-11-26T18:15:27.588Z" },
-    { url = "https://files.pythonhosted.org/packages/05/6f/6b99aaf6125415fe4af40e1fde75d0a0a454707b10af616a4b895da9bd43/memray-1.21.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:e09d0461abc729bdb6c03a652b352c836e23733059f4c4054306e46a0bcc977e", size = 2225064, upload-time = "2026-11-26T18:15:29.041Z" },
-    { url = "https://files.pythonhosted.org/packages/38/34/8cbb352433086de2a3173844dcb78ac91cd79c156f39de868eabee012903/memray-1.21.0-cp315-cp315t-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:790e16254ce4075f107dd3fe6580ea3fb44305bb9414edf0e5246fae4a28dfe7", size = 11266469, upload-time = "2026-11-26T18:15:30.528Z" },
-    { url = "https://files.pythonhosted.org/packages/56/ff/0104081700931173b20789af905c2d1863ad9628a0de82e996ae4bb04e71/memray-1.21.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:bf71a1fe366184cc3e0e46d4ed0fe97cce29e1e39e706403d853e98793fcf5c6", size = 11193769, upload-time = "2026-11-26T18:15:32.887Z" },
-    { url = "https://files.pythonhosted.org/packages/36/bf/01f8db5fdf732c57e4ba36234d059a6243a92a209c0f376efea998694924/memray-1.21.0-cp315-cp315t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:28d6a729a7696614a7acdfb26bb5a0a5a49c81e226d35fc7afd7d1744897fd91", size = 11646558, upload-time = "2026-11-26T18:15:38.866Z" },
-    { url = "https://files.pythonhosted.org/packages/19/65/ec39251bfa5b1f97c4601dc8c98afee97667909c54eb09e72b0af7fb563f/memray-1.21.0-cp315-cp315t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:aa5280a03ad16e9221273fd0d06c69b4e232219317447501bd6c7d8874613b0c", size = 11417511, upload-time = "2026-11-26T18:15:40.794Z" },
-    { url = "https://files.pythonhosted.org/packages/11/06/5d0fb8d17353acfe905ebb82b2b80f32ef838daa9e027a78e50e62352b65/memray-1.21.0-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:45de088fea4351709fa5255ec7c99acde63ce63736113380cd7d841bb1cda213", size = 12545913, upload-time = "2026-11-26T18:15:42.885Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/80/9d1625f1fdff8b41b0dd53974baf4c8bbc810659c021b01b6649d9dfa9c0/memray-1.21.1-cp310-cp310-macosx_10_14_x86_64.whl", hash = "sha256:8cec009eb115891bbeee6f8d42bd56e7fdfd29bb608dbe05aaadf780f3a13728", size = 2267830, upload-time = "2026-12-29T17:28:05.023Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/53/02b501768e9687e8bfe3f5a838ada8dee746ffc8df7002482e711f7b5fa4/memray-1.21.1-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:ec19f524150425b6337336894f6c41d0dcd1425c234136c653aa0d6cb46093bc", size = 2226203, upload-time = "2026-12-29T17:28:06.922Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/6e/0439067f3c080626fc16f9b7fe9687d5f2709f8fa5e6cf666ac4bd1c01bf/memray-1.21.1-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:dbedf706c4d65b9ce819beaeb24588a88c767d943318294ed5356c8eb92b6f66", size = 11085363, upload-time = "2026-12-29T17:28:08.55Z" },
+    { url = "https://files.pythonhosted.org/packages/82/f3/1355f54644607f04a297d3d7511595e7373ece086ca322f48ac580ad2bcb/memray-1.21.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9ab690608f6a1c804d8515929b2e4e75d79ccfc6465c64a78ab49327579aff60", size = 11007103, upload-time = "2026-12-29T17:28:10.603Z" },
+    { url = "https://files.pythonhosted.org/packages/08/ac/4cb3dafc5193e750fb8f1673d904298dc108cd0c3044fc8419596358297b/memray-1.21.1-cp310-cp310-manylinux_2_28_aarch64.whl", hash = "sha256:62631449bdb0c04fdfdd5f8fd5bd0722458e3136bd46dd15ee228161ac0f669b", size = 11396692, upload-time = "2026-12-29T17:28:12.79Z" },
+    { url = "https://files.pythonhosted.org/packages/91/fa/c41c4d36bfd2314aaf9440e8393c8ae4dc5e0067c580152d400a51df070c/memray-1.21.1-cp310-cp310-manylinux_2_28_x86_64.whl", hash = "sha256:23097934ce505f468080f62fbab0e6d82b08361b84cf3d1940e899a8533e0dd1", size = 11210201, upload-time = "2026-12-29T17:28:14.958Z" },
+    { url = "https://files.pythonhosted.org/packages/63/a2/1d532bc8fa3c690dbb238c050f585eda9c150f0d942ad7590af988a3af52/memray-1.21.1-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:a13b468a5209445bd41621948acfb2b417f4262627b30e0e174c102df570447d", size = 12381260, upload-time = "2026-12-29T17:28:17.088Z" },
+    { url = "https://files.pythonhosted.org/packages/27/6f/b3bf276d903ee5d1a96d90bc9cac7b605ebff7b1738b379859fd6e1f8ad8/memray-1.21.1-cp311-cp311-macosx_10_14_x86_64.whl", hash = "sha256:08318a5a994e8a724584cef0410adf9e2209f22697aa9b0dc50b6de77798f310", size = 2265726, upload-time = "2026-12-29T17:28:19.308Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/a8/99f8eb4f93da4e9a4f93946e117421739830b3826f7534cca4b871ed25fc/memray-1.21.1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:bbc9bf682b8dac03b2592a4b70bf6693ebb871e373e2ca42764cc34998b07802", size = 2224849, upload-time = "2026-12-29T17:28:20.758Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/85/b796f905150861e4d3f6e5fc59e83a51ac3d35cd448481c08e1abd2d6634/memray-1.21.1-cp311-cp311-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:217ee52751491abcbce1a835690eca352568dd9472cc0c45f8f348b0f9c5dd73", size = 11131199, upload-time = "2026-12-29T17:28:22.247Z" },
+    { url = "https://files.pythonhosted.org/packages/12/a1/be476f611c73430b6465b98df6fa114dd0ed6a5c01955a5b0df788a9725a/memray-1.21.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d68bfb8da3a388447a9ca043dd2aab7264c30823e1a57ee34d9ffc8ce24fff11", size = 11068103, upload-time = "2026-12-29T17:28:24.336Z" },
+    { url = "https://files.pythonhosted.org/packages/27/fc/c820c7f40b1c10ef84f587ad856262eb4af7538efc83522549f015e6a8bc/memray-1.21.1-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:c5a4b18a375516a303b09d52c3956485e001f43596d82cb0f0001d63c6ab7ae0", size = 11446021, upload-time = "2026-12-29T17:28:26.175Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/55/afd95a7f6cfefe93496820129441f5ede900d20346e17ddcae8e9863b314/memray-1.21.1-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:dfc45964e69ccba567923ebfdc264d6731873d381a08e58906b5ddc692e5c4fa", size = 11276533, upload-time = "2026-12-29T17:28:28.489Z" },
+    { url = "https://files.pythonhosted.org/packages/13/f6/bf8765e051ce30bf979fe03026a3e309d611d29d52ce3d2419d5f3acce96/memray-1.21.1-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:ccb27da5f50dac961a34030b3d066563fc032655e6008254ac0c5be4db9756c2", size = 12432626, upload-time = "2026-12-29T17:28:30.485Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/36/d010d0cd28c17ba54203ff5fa4614cbc7e3d3875acd2dc43c8d980588a2c/memray-1.21.1-cp312-cp312-macosx_10_14_x86_64.whl", hash = "sha256:6dc7ce3c3f907ff2789f9eda7e14f4c5dfc62f8141c2319cf122b6747f61aaed", size = 2268591, upload-time = "2026-12-29T17:28:32.477Z" },
+    { url = "https://files.pythonhosted.org/packages/3b/27/d9dfd8da63920c183bf75ae628f0759c91c15925107196e96057224d26c0/memray-1.21.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:c0eedac9c357519796bf0be5c1cd45eeebf2a1fa37ded9a5c1735698565f67ee", size = 2226489, upload-time = "2026-12-29T17:28:33.973Z" },
+    { url = "https://files.pythonhosted.org/packages/12/aa/bda69cdba6e13cd322da85e682afe0c1c76fb13e4deabb5871f40ab87cce/memray-1.21.1-cp312-cp312-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:bc319011874f7e210c1c9f7ce90533f63dbb5044b2885b1201448069e7fd97c4", size = 11291926, upload-time = "2026-12-29T17:28:35.514Z" },
+    { url = "https://files.pythonhosted.org/packages/48/46/e5903e10d9c2ec28242774b38f723302f7ade3b47781f1d1cfbfa82561ec/memray-1.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:764b1250532fce65eeb3b90f750449fd74365a66d595ff6f46c0c1c1a03e23f9", size = 11253355, upload-time = "2026-12-29T17:28:37.622Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/68/1dacea99f16c2e4d5e8e00297281b1f9ea4e42936bee8d1c72fe6d574a0f/memray-1.21.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:c9546c48dd50857437f636afa7adc00f20214924a0bcebeb220cfe6f131b4eeb", size = 11618379, upload-time = "2026-12-29T17:28:39.89Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/5f/08f2752f7eff1ee6776cb7b7b8271a8ed4e3c61a2fea234614a91bb05fad/memray-1.21.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:0c20593cc03c7217414bad71668697650bc5f1944f02f53432b1567f97bdacf5", size = 11442276, upload-time = "2026-12-29T17:28:42.254Z" },
+    { url = "https://files.pythonhosted.org/packages/de/0b/38a61b667cc22db8ccb6f4ac0f30c2bbf6240fbb68d750afe68a27b20b40/memray-1.21.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:1e2b9ddc8fa5c62e54440e1112ef91886ebfa36b30911409e5b42c8b3d003900", size = 12597555, upload-time = "2026-12-29T17:28:44.68Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/2e/0b9cadbbb7d8e04a61cac23e7369c6cfa3272d623a25553691b7c2f131b7/memray-1.21.1-cp313-cp313-macosx_10_14_x86_64.whl", hash = "sha256:3875971d1369cdda9ab6e9adae871af3307fc3e9c8bbbd2abeed018c9f883edc", size = 2270924, upload-time = "2026-12-29T17:28:46.723Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/09/bb4b79a7f17f6a0a69a524288ed2aca63ef96d5b136cd57a7836fe72f200/memray-1.21.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:361db18e66a63283f215c8484624fb66a29734e523ce7f695841a11ccc9c3168", size = 2226028, upload-time = "2026-12-29T17:28:48.391Z" },
+    { url = "https://files.pythonhosted.org/packages/26/04/1ea62a2fbe1244a249e3cfeae75de84b8abb69e2555a4ff4f91506b1ac64/memray-1.21.1-cp313-cp313-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:5e097f3a6b98feeb49b1474d48ddbed12c4c318a4538242ed129e2c0e79f2716", size = 11296943, upload-time = "2026-12-29T17:28:49.925Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/2d/10a559cfc0d6e98507d09f29520ecf139f1fd1f744794b0da18e5ffd9670/memray-1.21.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:8cf064a70acda4fbd7c2d7ca5c3478b2aac3295ef2a78cc987118cc006b82a3a", size = 11258979, upload-time = "2026-12-29T17:28:52.014Z" },
+    { url = "https://files.pythonhosted.org/packages/27/87/2535cf3d6f6e5b9dec5493726530ca024d424501a0dea7a3c8bad7c11cb1/memray-1.21.1-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:da345b546330d80352adbaa4968b0373dfb25970222b5da700f6dd2df155a275", size = 11622459, upload-time = "2026-12-29T17:28:53.878Z" },
+    { url = "https://files.pythonhosted.org/packages/25/25/fa18d51665d4c8bb8156da0c61e0b870a8b85329002d8b45ea0538917e88/memray-1.21.1-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:a21eef332284dac572d6d9d800f517dd063d1dccf2eeac82fd76756af57a4bc5", size = 11450115, upload-time = "2026-12-29T17:28:55.886Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/bb/7a1312c5ff1822f6786ad6fbf72c52f8a24affe0eada7c31c554b321b21a/memray-1.21.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:0bd761189c1227a051913be7dfe8af9ce4e03e0c607485524aa149c619ad22db", size = 12602017, upload-time = "2026-12-29T17:28:57.776Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/5d/89f50231a68570137dfa53d3a95a8f5f2b3a166f35c8290cfa29676a876b/memray-1.21.1-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:2667bdf2b4a709edc0bc0981c2c78a9a3c6f0ee41568ad8fb026abc17b3f1e22", size = 2274089, upload-time = "2026-12-29T17:28:59.833Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/4c/e0ff0b8bc3c5130b922903e6e1ed2b3bd16f62fc28538fa9f36da8bef4e7/memray-1.21.1-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:2e786c90cae2cb2d01a32d5bcc79da91cff3ba0439c49b637c1cb135d87b1417", size = 2228954, upload-time = "2026-12-29T17:29:01.471Z" },
+    { url = "https://files.pythonhosted.org/packages/55/4c/c34a15a24d03b83e8be95fc2053e1d57c803a2252ab6ceac6b0b4e4044bc/memray-1.21.1-cp314-cp314-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:79bb184da37c5b83fa1bca71976883668becbcc37b13b410c4ea11522dc118a5", size = 11295797, upload-time = "2026-12-29T17:29:02.834Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/94/ec47de8bbb5fd346601598a102cf6c7b66b844b3d490c03ed3b2bc295c4f/memray-1.21.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:40761a31266e1dd62b2cce49c458f24cc3ae49e4141f3aeaf2f975301fa910e6", size = 11241317, upload-time = "2026-12-29T17:29:04.742Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/64/a40dc010d77214a01faaff158990aa0b2830c14f2ab3156fbfaeda9a0feb/memray-1.21.1-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:03d42f3b3f94df3d806e47c287c2dc7c103d8cdfabea14bdd2903a3d13a2b64f", size = 11615158, upload-time = "2026-12-29T17:29:06.587Z" },
+    { url = "https://files.pythonhosted.org/packages/45/fd/742d4ae35d71457175c494590ce1d949729716166fd2b0fa318adb2b9138/memray-1.21.1-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:75c0f5da612a61eacd0f1d261ca28d0f475a651782a744fb523cd93f1408d438", size = 11428063, upload-time = "2026-12-29T17:29:08.679Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/ff/d7077638117d47666fa521892041ee8dcaa88d256e24ac925bbb8ca1bf48/memray-1.21.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:c111dbaff232e4de89a5686e82975b4ece1f24895a67738b1a41e5f61235fd9b", size = 12594690, upload-time = "2026-12-29T17:29:10.85Z" },
+    { url = "https://files.pythonhosted.org/packages/38/12/ad3dd38b35589dfc2b3a52af24cc573f974321f2f271be22ba8568ae6110/memray-1.21.1-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:ab40125b9ff8dc5f0246ec68dd1185934e1600d05eb12c3d0c15d6f1851537bd", size = 2289463, upload-time = "2026-12-29T17:29:12.83Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/93/527c19b50ea5314b2885c2d7e19843e477bb042d473f07f2b6ceaae7f3dc/memray-1.21.1-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:28d3cbc05d63f1b460ec9fc70c776740d24eb92d27f8eea591a89ea4cfe88ffe", size = 2251864, upload-time = "2026-12-29T17:29:14.584Z" },
+    { url = "https://files.pythonhosted.org/packages/32/f7/61f301362bb5117fa45d2d07bf6cae95c8770239d5bb18efd4f1fc4c7d82/memray-1.21.1-cp314-cp314t-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:67f0ad8863e6dbc4b45c4c2557ee1bc204d1571350c7e585c225d6c594468561", size = 11284098, upload-time = "2026-12-29T17:29:16.265Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/83/76356d508bf5a873190366b8e0b2e7c00c957d87bf87ff2c88b52a6ef4c7/memray-1.21.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:4c542e14e038b661d903e64628e3bd28d9efb26a4561195cd4c1b377915a827c", size = 11216646, upload-time = "2026-12-29T17:29:18.688Z" },
+    { url = "https://files.pythonhosted.org/packages/00/34/3a27c1de3f223d06f0bc990a7a45f972f37daef4aed4caaf0f7ff5899b64/memray-1.21.1-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:3ba90fc0016ab456379586cfd6c103aab392466d6e3d4594595577a80c02641e", size = 11666005, upload-time = "2026-12-29T17:29:20.65Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/68/7d3888821e54e467d625e034193793ef5253741d5921ff1147e56289764d/memray-1.21.1-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:42a53e00e4941ded617cfd789204736ec9a25dc6f63022be6fff3b110c7a5a4d", size = 11442046, upload-time = "2026-12-29T17:29:23.135Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/73/45b4f52862033d47a5c8d2b62c839f80f192675f18caba40a540bb0873a4/memray-1.21.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:b0f593c92ba9736582cec01f734c5fa00065d53be75f1c34d7f8bfc838cff21d", size = 12566667, upload-time = "2026-12-29T17:29:25.639Z" },
+    { url = "https://files.pythonhosted.org/packages/32/12/3992f0f78b974235e787cc9db8a9bc8f6877ee034c9de72bd433823cf2f1/memray-1.21.1-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:4504c54c247afbb10127ce44980eb39e9001719c78a55935b25c314d06a2c5b9", size = 2272318, upload-time = "2026-12-29T17:29:27.584Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/f7/87c63da90e0419b5d8144143ae1696bdccf7cc958a0e2826dde670198725/memray-1.21.1-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:880480e7c179b37c26bf83fdc6692b967c6b5ae909b51c0560b39c36c229059e", size = 2227459, upload-time = "2026-12-29T17:29:29.006Z" },
+    { url = "https://files.pythonhosted.org/packages/0f/fe/5d5244e9d733c58d5a5e469710de2e47c89bdf3ae74c50de027fa30d7e87/memray-1.21.1-cp315-cp315-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:b223ab68f73b45faa4569af2c0c2cc786f2c95573a374cff44fe87f0ea0d61a1", size = 11285117, upload-time = "2026-12-29T17:29:30.772Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/fc/c59155bf30c98fbd7f1054e52b79c3d0886760ba31d7a3531d52805b72fb/memray-1.21.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:8687dead350f6d0794a0cda1cd0cd541f89480125deac91abe4a4e4908273f18", size = 11239474, upload-time = "2026-12-29T17:29:32.946Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/c9/0859e04f40eaf0d922870127daf14f97e006be1ca1ef5e9260509afe3cd3/memray-1.21.1-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:43eb69546ea8d63f5817e61bcacdeeb517230e80df2e293bf331aa83cee63945", size = 11637068, upload-time = "2026-12-29T17:29:34.924Z" },
+    { url = "https://files.pythonhosted.org/packages/42/5c/89b70c786b6c340e63ec9035dda76bdd04d535c3f8ee8ea8bdaa23a20245/memray-1.21.1-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:fad0d47c3dc79676e4b7d6e7153216456acfd937459f090b568ca536c61407f4", size = 11460753, upload-time = "2026-12-29T17:29:36.887Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/df/54c47c307a8a4f9fd66c171fa7af2e21232fb8deb7eb9b3126997f4efbfc/memray-1.21.1-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:75d546334802e0c19a7f26cd46ee8a650165e1b053411f0bd24eae19ee983b6e", size = 12625092, upload-time = "2026-12-29T17:29:38.98Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/34/2e3ffacd3a622cdc3a3340f78fe390217b07378e1e8e33d1b54be796af53/memray-1.21.1-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:09bf55181f2ab1380be83a8191b593f7a3fcc9e0e5b879ce20893c22df8131bd", size = 2288154, upload-time = "2026-12-29T17:29:40.863Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/f9/fd9159cbb96fe807275a3acaac0459f2c6a3e416f0401ca62325f5e82a2c/memray-1.21.1-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:7afc38e2b25d210ae0bc5ed63114ba8795775fd3d2355b1bd41e7a7876ce68a5", size = 2250311, upload-time = "2026-12-29T17:29:42.6Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/00/6d6c690874aa7d0f2eaf2bada42a9a961e9b8780a74b6b169ad14b9c421b/memray-1.21.1-cp315-cp315t-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:7660d5988396969666e7ed3956f6f914c5eb40fb495d985496f96245271db7af", size = 11279771, upload-time = "2026-12-29T17:29:44.092Z" },
+    { url = "https://files.pythonhosted.org/packages/50/a5/8c562d2e05edc172a3453381cecff7300d407bc63aa650e2f6879a9e6aac/memray-1.21.1-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:a591f8990cd8eb775671c38a5cd6d2b307c71b76342ede3c477b56c39073d27a", size = 11209658, upload-time = "2026-12-29T17:29:46.467Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/b4/d996b15587b8a4e168efeb1ca03b06a845aec1181bd0907963c4ae3d7243/memray-1.21.1-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:6381b8ab8f7129708cd1f43877a9a5e9b84b2a45e4aff3c6be766c338f43c05a", size = 11661374, upload-time = "2026-12-29T17:29:48.785Z" },
+    { url = "https://files.pythonhosted.org/packages/89/a5/cc380724c1e4b1d0080bf04390cdf030af88ab55addbc76189a1df924af3/memray-1.21.1-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:48ca3c6b6b1234328ea661c7e071ed7774b335d30bb49ea40400f2d260972e87", size = 11439681, upload-time = "2026-12-29T17:29:50.875Z" },
+    { url = "https://files.pythonhosted.org/packages/32/a4/7072ee078885064282eb6534fc1180d663479db7fc01feb8cf83996a37e0/memray-1.21.1-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:c2984659ed7287bc8f59be31733f4c9b0144b040c1f9074822b5b79346c9fefc", size = 12566581, upload-time = "2026-12-29T17:29:52.916Z" },
 ]
 
 [[package]]
@@ -5946,7 +5968,7 @@ resolution-markers = [
     "python_full_version < '3.11'",
 ]
 dependencies = [
-    { name = "anyio" },
+    { name = "anyio", version = "4.16.0", source = { registry = "https://pypi.org/simple" } },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7b/2b/3850dc6bf7ef71b088962eba31dafc6cffd2f96e577ebb0bb316df96da3e/starlette-1.7.0.tar.gz", hash = "sha256:c79f74ea63cff761804fbbfb182f1e0b440c2d07b164d24700c5a1bab5d6ff5d", size = 2736246, upload-time = "2026-09-23T07:30:26.35Z" }
@@ -5965,7 +5987,7 @@ resolution-markers = [
     "python_full_version == '3.11.*'",
 ]
 dependencies = [
-    { name = "anyio" },
+    { name = "anyio", version = "4.17.0", source = { registry = "https://pypi.org/simple" } },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz", hash = "sha256:1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc", size = 2752172, upload-time = "2026-12-19T14:19:32.972Z" }
@@ -6031,7 +6053,7 @@ resolution-markers = [
     "python_full_version == '3.11.*'",
 ]
 dependencies = [
-    { name = "fastapi", version = "0.170.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "fastapi", version = "0.170.8", source = { registry = "https://pypi.org/simple" } },
     { name = "jinja2" },
     { name = "loguru" },
     { name = "rasterio", version = "1.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -6261,7 +6283,7 @@ wheels = [
 
 [[package]]
 name = "typer"
-version = "0.30.3"
+version = "0.35.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -6275,10 +6297,11 @@ dependencies = [
     { name = "pydantic" },
     { name = "rich" },
     { name = "shellingham" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a7/94/0e9517ecedb99adc937b0515ee254aecc60015166a7067d47c65c3da9f51/typer-0.30.3.tar.gz", hash = "sha256:fff2bdd2c6e32764c61227ce9c3a631a94af0d049e8a4f01fef528ab5314b9b4", size = 214852, upload-time = "2026-12-28T18:27:25.384Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0e/4e/d076a521b10ef43deaaeb1ad9a8e43e426bfe5d1afe7d9034d2803ee647d/typer-0.35.0.tar.gz", hash = "sha256:05d30e1894cb77b5df7f29c62daa427e9135d4e926e836eac1a50fca8cb915d1", size = 221285, upload-time = "2026-12-31T00:30:48.136Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/db/cf/e122639bfa87cbd387039601dce7a14d1a72ca9cf1f66f9eeacd34dcb5c4/typer-0.30.3-py3-none-any.whl", hash = "sha256:f2d15aae126778b54fdd28ad795618b9c7d62df6b81ced20125ed9c77703e2cd", size = 124822, upload-time = "2026-12-28T18:27:24.2Z" },
+    { url = "https://files.pythonhosted.org/packages/44/b5/7049c6c34a47875a6d5860ed395a4750f1ca8bbacb9b95b9eb1cc184e236/typer-0.35.0-py3-none-any.whl", hash = "sha256:4c7dfb45d9c21c77873d92bbe2f43d0f13d32a5ecfe4c4ba9fa54c287ecd640e", size = 127352, upload-time = "2026-12-31T00:30:46.599Z" },
 ]
 
 [[package]]
@@ -6428,7 +6451,8 @@ name = "watchfiles"
 version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio" },
+    { name = "anyio", version = "4.16.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "anyio", version = "4.17.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b3/68/e6aa0b77d217b31f8f486ec0cdfe5e00e6e38dc0be657e7d85819b9faf0a/watchfiles-1.3.0.tar.gz", hash = "sha256:99aee4a07847c06820765fd7b1b49ceac4f3f711ccb7d104655a33231de1c207", size = 108119, upload-time = "2026-09-21T09:08:55.664Z" }
 wheels = [
