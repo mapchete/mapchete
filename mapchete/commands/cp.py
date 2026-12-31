@@ -1,6 +1,7 @@
 """Copy tiles between Tile Directories."""
 
 import logging
+import os
 from multiprocessing import cpu_count
 from typing import List, Optional, Tuple, Type, Union
 
@@ -62,6 +63,15 @@ def cp(
         bounds_crs=bounds_crs,
         mode="readonly",
     ) as src_mp:
+        # A failed overwrite can remove the source tile during copy cleanup.
+        if (
+            "file" in src_tiledir.protocols
+            and "file" in dst_tiledir.protocols
+            and dst_tiledir.exists()
+            and os.path.samefile(src_tiledir, dst_tiledir)
+        ):
+            return
+
         tp = src_mp.config.output_pyramid
 
         # copy metadata to destination if necessary
